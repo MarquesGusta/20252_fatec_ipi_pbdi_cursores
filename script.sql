@@ -1,0 +1,57 @@
+-- DO $$
+-- DECLARE
+-- 	--1. declaração
+-- 	-- isso é um cursor não vinculado de query dinâmica
+-- 	cur_nomes_a_partir_de REFCURSOR;
+-- 	v_youtuber VARCHAR(200);
+-- 	v_ano INT := 2008;
+-- 	v_nome_tabela VARCHAR(200) := 'tb_top_youtubers';
+-- BEGIN
+-- 	--2. abertura
+-- 	OPEN cur_nomes_a_partir_de FOR EXECUTE
+-- 		format('SELECT youtuber FROM %s WHERE sarted >= $1', v_nome_tabela)USING v_ano;
+-- 	LOOP
+-- 	--3. recuperação dos dados
+-- 		FETCH cur_nomes_a_partir_de INTO v_youtuber;
+-- 		EXIT WHEN NOT FOUND;
+-- 		RAISE NOTICE '%s', v_youtuber;
+-- 	END LOOP;
+-- 	--4. fechamento
+-- 	CLOSE cur_nomes_a_partir_de;
+-- END;
+-- $$
+
+-- DO
+-- $$
+-- DECLARE
+-- 	--1. declaração
+-- 	-- isso é um cursor não vinculado(sem especificar o SELECT dele)
+-- 	cur_nomes_youtubers REFCURSOR;
+-- 	v_youtuber VARCHAR(200);
+-- BEGIN
+-- 	--2. abertura
+-- 	OPEN cur_nomes_youtubers FOR
+-- 		SELECT youtuber FROM tb_top_youtubers;
+-- 	LOOP
+-- 		--3. recuperação dos dados
+-- 		FETCH cur_nomes_youtubers INTO v_youtuber;
+-- 		EXIT WHEN NOT FOUND;
+-- 		RAISE NOTICE '%', v_youtuber;
+-- 	END LOOP;
+-- 	--4. fechamento
+-- 	CLOSE cur_nomes_youtubers;
+-- END;
+-- $$
+
+-- CREATE TABLE tb_top_youtubers(
+-- 	cod_top_youtubers SERIAL PRIMARY KEY,
+-- 	rank INT,
+-- 	youtuber VARCHAR(200),
+-- 	subscribers INT,
+-- 	video_views VARCHAR(200),
+-- 	video_count INT,
+-- 	category VARCHAR(200),
+-- 	sarted INT
+-- );
+
+-- select * from tb_top_youtubers;
